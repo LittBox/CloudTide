@@ -2,61 +2,73 @@
   <view class="page-title">民族纹样集萃</view>
 
   <view class="gallery-layout">
-    <view class="category-column">
-      <category-menu
-        categories="{{categories}}"
-        current="{{currentCategory}}"
-        bind:change="onCategoryChange"
-      ></category-menu>
-    </view>
+    <view class="category-wrap">
+      <scroll-view class="category-column" scroll-y enhanced show-scrollbar="{{false}}">
+        <category-menu
+          categories="{{categories}}"
+          current="{{currentCategory}}"
+          bind:change="onCategoryChange"
+        ></category-menu>
+      </scroll-view>
+  </view>
 
-    <view class="gallery-content">
-      <view class="current-name">{{currentCategory}}</view>
+    <scroll-view class="gallery-content" scroll-y>
+      <view class="gallery-inner">
+        <view class="current-name">{{currentCategory}}</view>
 
-      <view class="pattern-list">
-        <view class="pattern-card" wx:for="{{filteredPatterns}}" wx:key="id">
-          <image
-            class="pattern-thumb"
-            mode="aspectFill"
-            src="{{item.imageUrl}}"
-            data-url="{{item.imageUrl}}"
-            bindtap="onPreview"
-          />
+        <button class="import-btn" bindtap="onBatchImport">
+          批量导入{{currentCategory}}纹样
+        </button>
 
-          <view class="pattern-main">
-            <view class="pattern-id">ID：{{item.displayId}}</view>
+        <view class="pattern-list">
+          <view class="pattern-card" wx:for="{{filteredPatterns}}" wx:key="id">
+            <image
+              class="pattern-thumb"
+              mode="aspectFill"
+              src="{{item.imageUrl}}"
+              data-url="{{item.imageUrl}}"
+              bindtap="onPreview"
+            />
 
-            <view class="pattern-stats">
-              <view class="stat-item">获赞数 {{item.likes}}</view>
-              <view class="stat-item">收藏数 {{item.favorites}}</view>
+            <view class="pattern-main">
+              <view class="pattern-id">ID：{{item.displayId}}</view>
+
+              <view class="pattern-stats">
+                <view class="stat-item">获赞数 {{item.likes}}</view>
+                <view class="stat-item">收藏数 {{item.favorites}}</view>
+              </view>
+            </view>
+
+            <view class="pattern-actions">
+              <button
+                class="like-btn {{item.isLiked ? 'active' : ''}}"
+                bindtap="onLike"
+                data-id="{{item.id}}"
+              >
+                <text class="like-heart {{item.isLiked ? 'heart-active' : ''}}">
+                  ❤
+                </text>
+              </button>
+
+              <button
+                class="fav-btn {{item.isFavorited ? 'active' : ''}}"
+                bindtap="onFavorite"
+                data-id="{{item.id}}"
+              >
+                {{item.isFavorited ? '已收藏' : '收藏'}}
+              </button>
             </view>
           </view>
-
-          <view class="pattern-actions">
-            <button
-              class="like-btn {{item.isLiked ? 'active' : ''}}"
-              bindtap="onLike"
-              data-id="{{item.id}}"
-            >
-              <text
-                class="like-heart {{item.isLiked ? 'heart-active' : ''}}"
-              >
-                ❤
-              </text>
-            </button>
-
-            <button
-              class="fav-btn {{item.isFavorited ? 'active' : ''}}"
-              bindtap="onFavorite"
-              data-id="{{item.id}}"
-            >
-              {{item.isFavorited ? '已收藏' : '收藏'}}
-            </button>
-          </view>
         </view>
-      </view>
 
-      <view class="empty" wx:if="{{!filteredPatterns.length}}">暂无纹样</view>
-    </view>
+        <view class="pager" wx:if="{{filteredPatterns.length}}">
+          <view class="pager-icon {{pageIndex <= 1 ? 'disabled' : ''}}" bindtap="onPrevPage">‹</view>
+          <view class="pager-text">{{pageIndex}} / {{totalPages}}</view>
+          <view class="pager-icon {{pageIndex >= totalPages ? 'disabled' : ''}}" bindtap="onNextPage">›</view>
+        </view>
+
+        <view class="empty" wx:if="{{!filteredPatterns.length}}">暂无纹样</view>
+      </view>
+    </scroll-view>
   </view>
 </view>

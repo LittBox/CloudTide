@@ -1,0 +1,9 @@
+{
+  "name": "checkPatternDuplicate",
+  "version": "1.0.0",
+  "description": "Check duplicate pattern image by md5",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "latest"
+  }
+}
