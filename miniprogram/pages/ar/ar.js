@@ -51,10 +51,11 @@ Page({
   },
   onPreview(e) {
     const url = e.detail.url;
-    if (!url) {
-      return;
-    }
+  
+    if (!url) return;
+  
     wx.previewImage({
+      current: url,
       urls: [url],
     });
   },

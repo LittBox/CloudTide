@@ -18,4 +18,16 @@
     ></pattern-card>
   </view>
   <view class="empty" wx:if="{{!favorites.length}}">还没有收藏的纹样</view>
+
+  <view class="section-title">点赞纹样</view>
+  <view class="pattern-list" wx:if="{{likes.length}}">
+    <pattern-card
+      wx:for="{{likes}}"
+      wx:key="id"
+      pattern="{{item}}"
+      mode="compact"
+      bind:preview="onPreview"
+    ></pattern-card>
+  </view>
+  <view class="empty" wx:if="{{!likes.length}}">还没有点赞的纹样</view>
 </view>

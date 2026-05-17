@@ -1,5 +1,5 @@
 <view class="page">
-  <view class="page-title">民族纹样集萃 &gt;</view>
+  <view class="page-title">民族纹样集萃</view>
 
   <view class="gallery-layout">
     <view class="category-column">
@@ -14,7 +14,7 @@
       <view class="current-name">{{currentCategory}}</view>
 
       <view class="pattern-list">
-        <view class="pattern-row" wx:for="{{filteredPatterns}}" wx:key="id">
+        <view class="pattern-card" wx:for="{{filteredPatterns}}" wx:key="id">
           <image
             class="pattern-thumb"
             mode="aspectFill"
@@ -23,20 +23,27 @@
             bindtap="onPreview"
           />
 
-          <view class="pattern-info">
+          <view class="pattern-main">
             <view class="pattern-id">ID：{{item.displayId}}</view>
-            <view class="pattern-counts">
-              <text>获赞数 {{item.likes}}</text>
-              <text>收藏数 {{item.favorites}}</text>
+
+            <view class="pattern-stats">
+              <view class="stat-item">获赞数 {{item.likes}}</view>
+              <view class="stat-item">收藏数 {{item.favorites}}</view>
             </view>
           </view>
 
           <view class="pattern-actions">
             <button
-              class="fav-icon {{item.isFavorited ? 'active' : ''}}"
-              bindtap="onFavorite"
+              class="like-btn {{item.isLiked ? 'active' : ''}}"
+              bindtap="onLike"
               data-id="{{item.id}}"
-            >❤</button>
+            >
+              <text
+                class="like-heart {{item.isLiked ? 'heart-active' : ''}}"
+              >
+                ❤
+              </text>
+            </button>
 
             <button
               class="fav-btn {{item.isFavorited ? 'active' : ''}}"

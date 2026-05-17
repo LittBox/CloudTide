@@ -1,6 +1,6 @@
 .page {
   min-height: 100vh;
-  padding: 0 0 96rpx;
+  padding-bottom: 110rpx;
   background: #f4f4f4;
   box-sizing: border-box;
 }
@@ -16,7 +16,7 @@
 
 .gallery-layout {
   display: flex;
-  min-height: 720rpx;
+  min-height: calc(100vh - 180rpx);
   background: #f4f4f4;
   border-left: 2rpx solid #0d3340;
   border-right: 2rpx solid #0d3340;
@@ -25,7 +25,7 @@
 
 .category-column {
   width: 160rpx;
-  min-height: 720rpx;
+  min-height: 100%;
   background: #74232d;
   flex-shrink: 0;
 }
@@ -33,100 +33,194 @@
 .gallery-content {
   flex: 1;
   min-width: 0;
-  padding: 0 18rpx 32rpx;
+  padding: 0 18rpx 36rpx;
   background: #f4f4f4;
   box-sizing: border-box;
 }
 
 .current-name {
-  height: 76rpx;
-  line-height: 76rpx;
+  height: 78rpx;
+  line-height: 78rpx;
   font-size: 30rpx;
   color: #111;
-  font-weight: 400;
 }
 
 .pattern-list {
   display: flex;
   flex-direction: column;
-  gap: 30rpx;
+  gap: 26rpx;
 }
 
-.pattern-row {
+.pattern-card {
   display: flex;
   align-items: center;
-  min-height: 116rpx;
+  min-height: 132rpx;
+  padding: 12rpx 0;
   background: transparent;
+  box-sizing: border-box;
 }
 
 .pattern-thumb {
-  width: 108rpx;
-  height: 108rpx;
+  width: 112rpx;
+  height: 112rpx;
   margin-right: 14rpx;
   background: #000;
   flex-shrink: 0;
 }
 
-.pattern-info {
-  width: 138rpx;
+.pattern-main {
+  flex: 1;
   min-width: 0;
-  color: #111;
+  padding-right: 8rpx;
 }
 
 .pattern-id {
-  font-size: 26rpx;
+  font-size: 28rpx;
   line-height: 36rpx;
+  color: #111;
+  font-weight: 500;
   white-space: nowrap;
 }
 
-.pattern-counts {
-  margin-top: 18rpx;
-  display: flex;
-  flex-direction: column;
-  font-size: 18rpx;
-  line-height: 24rpx;
+.pattern-stats {
+  margin-top: 16rpx;
+  font-size: 20rpx;
+  line-height: 26rpx;
   color: #333;
 }
 
+.stat-item {
+  display: block;
+}
+
 .pattern-actions {
-  flex: 1;
+  width: 230rpx;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 14rpx;
+  flex-shrink: 0;
 }
 
-.fav-icon {
+/* =======================
+   点赞按钮
+======================= */
+
+.like-btn {
   width: 58rpx;
+  min-width: 58rpx;
+  max-width: 58rpx;
+
   height: 58rpx;
+  min-height: 58rpx;
+
   padding: 0;
-  border-radius: 50%;
+  margin: 0;
+
+  border-radius: 999rpx;
+
   background: #74232d;
   color: #fff;
-  font-size: 34rpx;
-  line-height: 58rpx;
-  text-align: center;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  line-height: 1;
+  box-sizing: border-box;
+
+  transform: scale(1);
+  transition:
+    background 0.25s ease,
+    transform 0.15s ease;
 }
 
-.fav-btn {
-  width: 88rpx;
-  height: 54rpx;
-  padding: 0;
-  border-radius: 28rpx;
-  background: #74232d;
-  color: #fff;
-  font-size: 26rpx;
-  line-height: 54rpx;
+.like-btn:active {
+  transform: scale(0.92);
 }
 
-.fav-icon::after,
-.fav-btn::after {
+.like-btn.active {
+  background: linear-gradient(135deg, #ff4d6d, #ff758f);
+  box-shadow: 0 6rpx 18rpx rgba(255, 77, 109, 0.28);
+}
+
+.like-btn::after {
   border: none;
 }
 
-.empty {
-  margin-top: 60rpx;
-  text-align: center;
-  color: #888;
+.like-heart {
+  font-size: 32rpx;
+  line-height: 1;
+
+  transform: scale(1);
+  transform: translateY(-15rpx);
+  transition:
+    transform 0.25s ease,
+    color 0.25s ease;
+}
+
+.like-heart.heart-active {
+  animation: likePop 0.4s ease;
+  transform: scale(1.25);
+  transform: translateY(-15rpx);
+}
+
+/* 爱心弹跳 */
+
+@keyframes likePop {
+  0% {
+    transform: scale(0.7);
+  }
+
+  30% {
+    transform: scale(1.45);
+  }
+
+  60% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1.25);
+  }
+}
+
+/* =======================
+   收藏按钮
+======================= */
+
+.fav-btn {
+  min-width: 112rpx;
+  height: 54rpx;
+  padding: 0 18rpx;
+
+  border-radius: 28rpx;
+
+  background: #74232d;
+  color: #fff;
+
   font-size: 24rpx;
+  line-height: 54rpx;
+  text-align: center;
+
+  box-sizing: border-box;
+  white-space: nowrap;
+
+  transition:
+    background 0.25s ease,
+    transform 0.15s ease;
+}
+
+.fav-btn:active {
+  transform: scale(0.96);
+}
+
+.fav-btn.active {
+  background: #5e1922;
+}
+
+.fav-btn::after {
+  border: none;
 }
