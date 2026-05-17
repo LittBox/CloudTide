@@ -1,0 +1,21 @@
+<view class="qr-card">
+  <view class="qr-left">
+    <view class="qr-ethnic">{{item.ethnic}}</view>
+  </view>
+  <view class="qr-body">
+    <image
+      class="qr-image"
+      mode="aspectFit"
+      src="{{item.qrImage}}"
+      data-url="{{item.qrImage}}"
+      bindtap="onPreview"
+    ></image>
+    <image
+      class="qr-pattern"
+      mode="aspectFill"
+      src="{{item.patternImage}}"
+      data-url="{{item.patternImage}}"
+      bindtap="onPreview"
+    ></image>
+  </view>
+</view>

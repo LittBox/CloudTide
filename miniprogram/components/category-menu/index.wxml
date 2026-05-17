@@ -1,0 +1,11 @@
+<view class="category-menu">
+  <view
+    class="category-item {{current === item.name ? 'active' : ''}}"
+    wx:for="{{categories}}"
+    wx:key="id"
+    data-name="{{item.name}}"
+    bindtap="onSelect"
+  >
+    {{item.name}}
+  </view>
+</view>

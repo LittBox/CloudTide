@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "云纹潮生",
+  "usingComponents": {
+    "qr-card": "/components/qr-card/index"
+  }
+}

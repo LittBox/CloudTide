@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "云纹潮生",
+  "usingComponents": {
+    "pattern-card": "/components/pattern-card/index",
+    "category-menu": "/components/category-menu/index"
+  }
+}

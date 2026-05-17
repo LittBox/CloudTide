@@ -1,0 +1,42 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/ar/ar",
+    "pages/gallery/gallery",
+    "pages/user/user"
+  ],
+  "window": {
+    "backgroundColor": "#fcf5e2",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#7a1f2b",
+    "navigationBarTitleText": "云纹潮生",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#333333",
+    "selectedColor": "#7a1f2b",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/ar/ar",
+        "text": "AR"
+      },
+      {
+        "pagePath": "pages/gallery/gallery",
+        "text": "集萃"
+      },
+      {
+        "pagePath": "pages/user/user",
+        "text": "用户"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

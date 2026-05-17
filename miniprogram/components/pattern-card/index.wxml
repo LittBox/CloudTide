@@ -1,0 +1,29 @@
+<view class="pattern-card {{mode}}">
+  <image
+    class="pattern-image"
+    mode="aspectFill"
+    src="{{pattern.imageUrl}}"
+    data-url="{{pattern.imageUrl}}"
+    bindtap="onPreview"
+  ></image>
+  <view class="pattern-body">
+    <view class="pattern-title">
+      <text class="pattern-ethnic">{{pattern.ethnic}}</text>
+      <text class="pattern-name">{{pattern.name}}</text>
+    </view>
+    <text class="pattern-intro" wx:if="{{pattern.intro && mode == 'full'}}">{{pattern.intro}}</text>
+    <view class="pattern-meta" wx:if="{{showCounts}}">
+      <text>获赞 {{pattern.likes}}</text>
+      <text>收藏 {{pattern.favorites}}</text>
+    </view>
+  </view>
+  <view class="pattern-actions" wx:if="{{showActions}}">
+    <button
+      class="fav-btn {{pattern.isFavorited ? 'active' : ''}}"
+      bindtap="onFavorite"
+      data-id="{{pattern.id}}"
+    >
+      <text>{{pattern.isFavorited ? '已收藏' : '收藏'}}</text>
+    </button>
+  </view>
+</view>

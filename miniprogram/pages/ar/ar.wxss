@@ -1,0 +1,20 @@
+.page {
+  padding: 24rpx 24rpx 120rpx;
+  background: #f7efe1;
+  background-image: radial-gradient(rgba(122, 31, 43, 0.08) 1rpx, transparent 1rpx);
+  background-size: 26rpx 26rpx;
+}
+
+.page-title {
+  font-size: 26rpx;
+  color: #6a1f29;
+  margin-bottom: 20rpx;
+  text-align: center;
+  letter-spacing: 2rpx;
+}
+
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18rpx;
+}

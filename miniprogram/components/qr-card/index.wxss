@@ -1,0 +1,50 @@
+.qr-card {
+  display: flex;
+  border-radius: 26rpx;
+  background: #fdf6ea;
+  border: 2rpx solid #d9c6aa;
+  box-shadow: 0 12rpx 24rpx rgba(104, 52, 37, 0.2);
+  overflow: hidden;
+}
+
+.qr-left {
+  width: 120rpx;
+  background: #7a1f2b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14rpx;
+}
+
+.qr-ethnic {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #f7efe1;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.qr-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 20rpx;
+}
+
+.qr-image {
+  width: 200rpx;
+  height: 200rpx;
+  background: #ffffff;
+  border-radius: 14rpx;
+  padding: 10rpx;
+  border: 2rpx solid #e6d4bc;
+}
+
+.qr-pattern {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 14rpx;
+  background: #f4efe3;
+  border: 2rpx solid #e6d4bc;
+}

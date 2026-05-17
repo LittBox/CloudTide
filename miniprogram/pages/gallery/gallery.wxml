@@ -1,0 +1,55 @@
+<view class="page">
+  <view class="page-title">民族纹样集萃 &gt;</view>
+
+  <view class="gallery-layout">
+    <view class="category-column">
+      <category-menu
+        categories="{{categories}}"
+        current="{{currentCategory}}"
+        bind:change="onCategoryChange"
+      ></category-menu>
+    </view>
+
+    <view class="gallery-content">
+      <view class="current-name">{{currentCategory}}</view>
+
+      <view class="pattern-list">
+        <view class="pattern-row" wx:for="{{filteredPatterns}}" wx:key="id">
+          <image
+            class="pattern-thumb"
+            mode="aspectFill"
+            src="{{item.imageUrl}}"
+            data-url="{{item.imageUrl}}"
+            bindtap="onPreview"
+          />
+
+          <view class="pattern-info">
+            <view class="pattern-id">ID：{{item.displayId}}</view>
+            <view class="pattern-counts">
+              <text>获赞数 {{item.likes}}</text>
+              <text>收藏数 {{item.favorites}}</text>
+            </view>
+          </view>
+
+          <view class="pattern-actions">
+            <button
+              class="fav-icon {{item.isFavorited ? 'active' : ''}}"
+              bindtap="onFavorite"
+              data-id="{{item.id}}"
+            >❤</button>
+
+            <button
+              class="fav-btn {{item.isFavorited ? 'active' : ''}}"
+              bindtap="onFavorite"
+              data-id="{{item.id}}"
+            >
+              {{item.isFavorited ? '已收藏' : '收藏'}}
+            </button>
+          </view>
+        </view>
+      </view>
+
+      <view class="empty" wx:if="{{!filteredPatterns.length}}">暂无纹样</view>
+    </view>
+  </view>
+</view>

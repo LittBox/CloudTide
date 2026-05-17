@@ -1,0 +1,23 @@
+.category-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  padding: 18rpx 12rpx;
+  background: #7a1f2b;
+  min-height: 0;
+}
+
+.category-item {
+  color: #f7efe1;
+  font-size: 26rpx;
+  padding: 16rpx 8rpx;
+  border-radius: 8rpx;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.category-item.active {
+  background: #f7efe1;
+  color: #7a1f2b;
+  font-weight: 600;
+}
