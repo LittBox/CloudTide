@@ -1,33 +1,77 @@
 <view class="page">
   <view class="hero-card">
-    <view class="hero-top">
-      <image class="hero-logo" src="/assets/images/logo.png" mode="aspectFit"></image>
-      <image class="hero-peacock" src="/assets/images/peacock.png" mode="aspectFit"></image>
-    </view>
-    <view class="hero-intro">
-      <text class="intro-text">{{introText}}</text>
+  <image class="hero-peacock" src="/assets/images/peacock.png" mode="aspectFill"></image>
+  <image class="hero-logo" src="/assets/images/logo.png" mode="aspectFit"></image>
+
+  <view class="hero-title">云纹潮生</view>
+  <view class="hero-subtitle">云南少数民族传统纹样数字展馆</view>
+  <view class="hero-desc">{{introText}}</view>
+</view>
+
+  <view class="section-header">
+    <view>
+      <view class="section-title">民族热门纹样</view>
+      <view class="section-subtitle">按每个民族点赞数与收藏数综合推荐</view>
     </view>
   </view>
 
-  <view class="section-title">
-    <text class="section-dot">◆</text>
-    推荐纹样
-    <text class="section-dot">◆</text>
-  </view>
-  <view class="recommend-list">
+  <view class="recommend-list" wx:if="{{recommendList.length}}">
     <view
       class="recommend-card"
       wx:for="{{recommendList}}"
       wx:key="id"
-      data-url="{{item.imageUrl}}"
-      bindtap="onPreview"
     >
-      <image class="recommend-image" src="{{item.imageUrl}}" mode="aspectFill"></image>
-      <view class="recommend-body">
-        <view class="recommend-title">{{item.name}}</view>
-        <view class="recommend-meta">{{item.ethnic}}</view>
-        <view class="recommend-intro" wx:if="{{item.intro}}">{{item.intro}}</view>
+      <view
+        class="image-wrap"
+        bindtap="onPreview"
+        data-url="{{item.imageUrl}}"
+      >
+        <image
+          class="pattern-image"
+          src="{{item.imageUrl}}"
+          mode="aspectFill"
+        />
+
+        <view class="rank-badge">
+          热门
+        </view>
+      </view>
+
+      <view class="card-content">
+        <view class="card-top">
+          <view class="ethnic-name">{{item.ethnicName}}</view>
+          <view class="score-pill">
+            热度 {{item.score}}
+          </view>
+        </view>
+
+        <view class="pattern-name">{{item.displayId}}</view>
+
+        <view class="intro-box">
+          <view class="intro-text">“{{item.intro}}”</view>
+        </view>
+
+        <view class="addr-row">
+          <text class="addr-icon">📍</text>
+          <text class="addr-text">{{item.addr}}</text>
+        </view>
+
+        <view class="meta-row">
+          <view class="meta-item">
+            <text class="meta-icon">♡</text>
+            <text>{{item.favorites}} 收藏</text>
+          </view>
+
+          <view class="meta-item">
+            <text class="meta-icon">👍</text>
+            <text>{{item.likes}} 点赞</text>
+          </view>
+        </view>
       </view>
     </view>
+  </view>
+
+  <view class="empty" wx:else>
+    暂无推荐纹样
   </view>
 </view>

@@ -1,7 +1,5 @@
 const { peopleIntro } = require("../../utils/data");
 
-const FAVORITES_KEY = "favorites";
-const LIKES_KEY = "likes";
 
 Page({
   data: {
@@ -13,6 +11,8 @@ Page({
     pageIndex: 1,
     pageSize: 20,
     totalPages: 1,
+    userId: "",
+    actionLoading: false,
   },
   async loadCategories() {
     try {
@@ -49,6 +49,12 @@ Page({
   async onLoad() {
     wx.cloud.init({
       env: "cloud1-d7gy8ph279ffbb76d",
+    });
+  
+    const userId = this.getCurrentUserId();
+  
+    this.setData({
+      userId,
     });
   
     await this.loadCategories();
@@ -344,15 +350,12 @@ Page({
   },
 
   refreshList() {
-    const favorites = this.getFavorites();
-    const likes = this.getLikes();
-  
     const allFiltered = this.data.patterns
       .filter((item) => item.ethnic === this.data.currentCategory)
       .map((item) => ({
         ...item,
-        isFavorited: favorites.includes(item.id),
-        isLiked: likes.includes(item.id),
+        isFavorited: !!item.isFavorited,
+        isLiked: !!item.isLiked,
       }));
   
     const totalPages = Math.max(
@@ -363,140 +366,258 @@ Page({
     const pageIndex = Math.min(this.data.pageIndex, totalPages);
     const start = (pageIndex - 1) * this.data.pageSize;
     const end = start + this.data.pageSize;
+    const currentPageList = allFiltered.slice(start, end);
   
     this.setData({
       pageIndex,
       totalPages,
-      filteredPatterns: allFiltered.slice(start, end),
+      filteredPatterns: currentPageList,
     });
+  
+    this.loadCurrentPageActionStatus(currentPageList);
   },
 
-  onFavorite(e) {
-    const id = e.currentTarget.dataset.id;
-    if (!id) return;
-
-    const favorites = this.getFavorites();
-    const isFavorited = favorites.includes(id);
-
-    if (isFavorited) {
-      this.cancelFavorite(id);
-      return;
+  async loadCurrentPageActionStatus(list = []) {
+    const patternIds = list.map((item) => item.id).filter(Boolean);
+  
+    if (!patternIds.length) return;
+  
+    try {
+      const res = await wx.cloud.callFunction({
+        name: "getPatternActionStatus",
+        data: {
+          userId: this.data.userId,
+          patternIds,
+        },
+      });
+  
+      const result = res.result || {};
+  
+      if (!result.success) return;
+  
+      const favoriteIds = result.favoriteIds || [];
+      const likeIds = result.likeIds || [];
+      const favoriteCountMap = result.favoriteCountMap || {};
+      const likeCountMap = result.likeCountMap || {};
+  
+      const updated = this.data.patterns.map((item) => {
+        if (!patternIds.includes(item.id)) return item;
+  
+        return {
+          ...item,
+          isFavorited: favoriteIds.includes(item.id),
+          isLiked: likeIds.includes(item.id),
+          favorites:
+            favoriteCountMap[item.id] !== undefined
+              ? favoriteCountMap[item.id]
+              : item.favorites || 0,
+          likes:
+            likeCountMap[item.id] !== undefined
+              ? likeCountMap[item.id]
+              : item.likes || 0,
+        };
+      });
+  
+      this.setData({
+        patterns: updated,
+      });
+  
+      const refreshedPageList = this.data.filteredPatterns.map((item) => {
+        const latest = updated.find((p) => p.id === item.id);
+        return latest || item;
+      });
+  
+      this.setData({
+        filteredPatterns: refreshedPageList,
+      });
+    } catch (err) {
+      console.error("读取点赞收藏状态失败", err);
     }
-
-    this.persistFavorite(id);
   },
-
-  persistFavorite(id) {
-    const favorites = this.getFavorites();
-    const next = [...favorites, id];
-
-    wx.setStorageSync(FAVORITES_KEY, next);
-
-    const updated = this.data.patterns.map((item) => {
-      if (item.id !== id) return item;
-
-      return {
-        ...item,
-        favorites: (item.favorites || 0) + 1,
-      };
-    });
-
-    this.setData({
-      patterns: updated,
-    });
-
-    this.refreshList();
-
-    wx.showToast({
-      title: "收藏成功",
-      icon: "success",
-    });
+  
+  getCurrentUserId() {
+    const userId = wx.getStorageSync("userId");
+  
+    if (userId) return userId;
+  
+    const userInfo = wx.getStorageSync("userInfo") || wx.getStorageSync("user");
+  
+    return userInfo._id || "";
   },
-
-  cancelFavorite(id) {
-    const favorites = this.getFavorites();
-    const next = favorites.filter((itemId) => itemId !== id);
-
-    wx.setStorageSync(FAVORITES_KEY, next);
-
-    const updated = this.data.patterns.map((item) => {
-      if (item.id !== id) return item;
-
-      return {
-        ...item,
-        favorites: Math.max((item.favorites || 0) - 1, 0),
-      };
-    });
-
-    this.setData({
-      patterns: updated,
-    });
-
-    this.refreshList();
-
-    wx.showToast({
-      title: "已取消收藏",
-      icon: "none",
-    });
-  },
-
-  onLike(e) {
-    const id = e.currentTarget.dataset.id;
-    if (!id) return;
-
-    const likes = this.getLikes();
-    const isLiked = likes.includes(id);
-
-    if (isLiked) {
-      this.cancelLike(id);
-      return;
+  
+  checkLogin() {
+    const userId = this.data.userId || this.getCurrentUserId();
+  
+    if (!userId) {
+      wx.showToast({
+        title: "请先登录",
+        icon: "none",
+      });
+  
+      return "";
     }
-
-    this.persistLike(id);
+  
+    if (!this.data.userId) {
+      this.setData({
+        userId,
+      });
+    }
+  
+    return userId;
   },
-
-  persistLike(id) {
-    const likes = this.getLikes();
-    const next = [...likes, id];
-
-    wx.setStorageSync(LIKES_KEY, next);
-
+  
+  updateActionState(patternId, type, active, count) {
     const updated = this.data.patterns.map((item) => {
-      if (item.id !== id) return item;
-
+      if (item.id !== patternId) return item;
+  
+      if (type === "favorite") {
+        return {
+          ...item,
+          isFavorited: active,
+          favorites: count,
+        };
+      }
+  
       return {
         ...item,
-        likes: (item.likes || 0) + 1,
+        isLiked: active,
+        likes: count,
       };
     });
-
-    this.setData({
-      patterns: updated,
-    });
-
-    this.refreshList();
-  },
-
-  cancelLike(id) {
-    const likes = this.getLikes();
-    const next = likes.filter((itemId) => itemId !== id);
-
-    wx.setStorageSync(LIKES_KEY, next);
-
-    const updated = this.data.patterns.map((item) => {
-      if (item.id !== id) return item;
-
+  
+    const updatedPage = this.data.filteredPatterns.map((item) => {
+      if (item.id !== patternId) return item;
+  
+      if (type === "favorite") {
+        return {
+          ...item,
+          isFavorited: active,
+          favorites: count,
+        };
+      }
+  
       return {
         ...item,
-        likes: Math.max((item.likes || 0) - 1, 0),
+        isLiked: active,
+        likes: count,
       };
     });
-
+  
     this.setData({
       patterns: updated,
+      filteredPatterns: updatedPage,
     });
+  },
 
-    this.refreshList();
+  async onFavorite(e) {
+    const patternId = e.currentTarget.dataset.id;
+    if (!patternId) return;
+  
+    const userId = this.checkLogin();
+    if (!userId) return;
+  
+    if (this.data.actionLoading) return;
+  
+    this.setData({
+      actionLoading: true,
+    });
+  
+    try {
+      const res = await wx.cloud.callFunction({
+        name: "togglePatternAction",
+        data: {
+          type: "favorite",
+          userId,
+          patternId,
+        },
+      });
+  
+      const result = res.result || {};
+  
+      if (!result.success) {
+        wx.showToast({
+          title: result.message || "操作失败",
+          icon: "none",
+        });
+        return;
+      }
+  
+      this.updateActionState(
+        patternId,
+        "favorite",
+        result.active,
+        result.count
+      );
+  
+      wx.showToast({
+        title: result.active ? "收藏成功" : "已取消收藏",
+        icon: result.active ? "success" : "none",
+      });
+    } catch (err) {
+      console.error("收藏操作失败", err);
+  
+      wx.showToast({
+        title: "操作失败",
+        icon: "none",
+      });
+    } finally {
+      this.setData({
+        actionLoading: false,
+      });
+    }
+  },
+  
+  async onLike(e) {
+    const patternId = e.currentTarget.dataset.id;
+    if (!patternId) return;
+  
+    const userId = this.checkLogin();
+    if (!userId) return;
+  
+    if (this.data.actionLoading) return;
+  
+    this.setData({
+      actionLoading: true,
+    });
+  
+    try {
+      const res = await wx.cloud.callFunction({
+        name: "togglePatternAction",
+        data: {
+          type: "like",
+          userId,
+          patternId,
+        },
+      });
+  
+      const result = res.result || {};
+  
+      if (!result.success) {
+        wx.showToast({
+          title: result.message || "操作失败",
+          icon: "none",
+        });
+        return;
+      }
+  
+      this.updateActionState(
+        patternId,
+        "like",
+        result.active,
+        result.count
+      );
+    } catch (err) {
+      console.error("点赞操作失败", err);
+  
+      wx.showToast({
+        title: "操作失败",
+        icon: "none",
+      });
+    } finally {
+      this.setData({
+        actionLoading: false,
+      });
+    }
   },
 
   onPreview(e) {

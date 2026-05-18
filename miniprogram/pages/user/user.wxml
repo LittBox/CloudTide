@@ -1,33 +1,61 @@
+<!-- pages/user/user.wxml -->
 <view class="page">
-  <view class="profile-card">
-    <view class="avatar"></view>
-    <view class="profile-info">
-      <text class="profile-label">用户名：</text>
-      <text class="profile-name">{{userName}}</text>
+  <!-- 未登录时显示登录/注册面板 -->
+  <block wx:if="{{!loggedIn}}">
+    <view class="login-card">
+      <view class="login-title">登录云纹潮生</view>
+      
+      <!-- 登录模式 -->
+      <block wx:if="{{showLogin}}">
+        <input class="input" placeholder="用户名" data-field="loginUsername" bindinput="onLoginInput" value="{{loginUsername}}" />
+        <input class="input" password placeholder="密码" data-field="loginPassword" bindinput="onLoginInput" value="{{loginPassword}}" />
+        <button class="login-btn" bindtap="doLogin">登录</button>
+        <view class="toggle-text" bindtap="toggleMode">没有账号？立即注册</view>
+      </block>
+
+      <!-- 注册模式 -->
+      <block wx:else>
+        <input class="input" placeholder="用户名" data-field="regUsername" bindinput="onLoginInput" value="{{regUsername}}" />
+        <input class="input" password placeholder="密码" data-field="regPassword" bindinput="onLoginInput" value="{{regPassword}}" />
+        <button class="login-btn" bindtap="doRegister">注册</button>
+        <view class="toggle-text" bindtap="toggleMode">已有账号？去登录</view>
+      </block>
     </view>
-  </view>
+  </block>
 
-  <view class="section-title">收藏纹样</view>
-  <view class="pattern-list" wx:if="{{favorites.length}}">
-    <pattern-card
-      wx:for="{{favorites}}"
-      wx:key="id"
-      pattern="{{item}}"
-      mode="compact"
-      bind:preview="onPreview"
-    ></pattern-card>
-  </view>
-  <view class="empty" wx:if="{{!favorites.length}}">还没有收藏的纹样</view>
+  <!-- 已登录时显示用户信息及收藏/点赞 -->
+  <block wx:else>
+    <view class="profile-card">
+      <view class="avatar"></view>
+      <view class="profile-info">
+        <text class="profile-label">用户名：</text>
+        <text class="profile-name">{{userName}}</text>
+      </view>
+      <view class="logout-btn" bindtap="logout">退出</view>
+    </view>
 
-  <view class="section-title">点赞纹样</view>
-  <view class="pattern-list" wx:if="{{likes.length}}">
-    <pattern-card
-      wx:for="{{likes}}"
-      wx:key="id"
-      pattern="{{item}}"
-      mode="compact"
-      bind:preview="onPreview"
-    ></pattern-card>
-  </view>
-  <view class="empty" wx:if="{{!likes.length}}">还没有点赞的纹样</view>
+    <view class="section-title">收藏纹样</view>
+    <view class="pattern-list" wx:if="{{favorites.length}}">
+      <pattern-card
+        wx:for="{{favorites}}"
+        wx:key="id"
+        pattern="{{item}}"
+        mode="compact"
+        bind:preview="onPreview"
+      ></pattern-card>
+    </view>
+    <view class="empty" wx:if="{{!favorites.length}}">还没有收藏的纹样</view>
+
+    <view class="section-title">点赞纹样</view>
+    <view class="pattern-list" wx:if="{{likes.length}}">
+      <pattern-card
+        wx:for="{{likes}}"
+        wx:key="id"
+        pattern="{{item}}"
+        mode="compact"
+        bind:preview="onPreview"
+      ></pattern-card>
+    </view>
+    <view class="empty" wx:if="{{!likes.length}}">还没有点赞的纹样</view>
+  </block>
 </view>

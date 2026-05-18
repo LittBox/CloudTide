@@ -15,7 +15,7 @@
   display: flex;
   height: 100%;
   overflow: hidden;
-  background: #f7f7f7;
+  background: #f3eae1;
 }
 .gallery-inner {
   padding-bottom: calc(80rpx + env(safe-area-inset-bottom));
@@ -38,7 +38,7 @@
 .gallery-content {
   flex: 1;
   height: 100%;
-  background: #f7f7f7;
+  background: #f3eae1;
 }
 
 .current-name {
